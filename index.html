@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nara e o Banquete Proibido</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#111b2b;color:#fff4db;display:grid;place-items:center;height:100dvh;font-family:'Trebuchet MS',Arial,sans-serif}
+main{width:min(100vw,177.7778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#14384a center/cover url(capa.jpg)}
+canvas,#ui{position:absolute;inset:0;width:100%;height:100%}button{cursor:pointer;background:#163546ee;border:1px solid #ffe6bc66;border-radius:4em;color:#fff4dc;font:bold 1.53cqw 'Trebuchet MS',Arial;padding:.64em 1.4em;box-shadow:0 .22em .4em #1d152338;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid white}button:disabled{opacity:.55}
+.primary{background:linear-gradient(#ffdf87,#ffaf47);border:.15em solid #fff3bd;box-shadow:0 .22em #a74b29,0 .4em .65em #160b2255;color:#54252a;font-size:2cqw;min-width:18cqw}
+.menu{position:absolute;left:2%;top:9%;height:82%;width:40%;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.2cqw}
+h1,h2,p{margin:0}h1{font:italic 900 10.8cqw/.95 Georgia;color:#ffdb87;text-shadow:0 .04em #be6338,0 .07em #572e29,0 .1em .1em #14172288;transform:rotate(-5deg);letter-spacing:-.07em}
+h1 span{display:block;color:#ffefd2;font:bold italic 3.25cqw/1.12 Georgia;letter-spacing:-.04em;margin-top:.32em;text-shadow:0 .08em #7e4030,0 .13em #39252a}
+small{font:bold 1.12cqw Arial;text-transform:uppercase;letter-spacing:.24em;color:#ffda8c}
+.links{display:flex;gap:.8cqw}.links button{font-size:1.28cqw;padding:.6em 1.25em}.sound{position:absolute;right:2%;top:3%}
+.shade{position:absolute;inset:0;display:grid;place-items:center;background:#11172b77}
+.panel{display:grid;justify-items:center;gap:1.6cqw;background:#15394bed;padding:2.8cqw 3.5cqw;border:.14cqw solid #f6cf8e;border-radius:2.3cqw;text-align:center;max-width:65%;box-shadow:0 1cqw 5cqw #11152f55}
+h2{font:bold italic 3.4cqw Georgia;color:#ffdf9a}p{font-size:1.57cqw;line-height:1.5}b{color:#ffd47e}
+.row{display:flex;gap:1cqw;align-items:center;justify-content:center}
+.row.defeat{position:absolute;top:36%;width:100%;left:0}
+.row.defeat[hidden]{display:none}
+#touch{display:none;position:absolute;bottom:2%;width:100%;justify-content:space-between;padding:0 2%;align-items:end}#touch button{width:7.6cqw;height:7.6cqw;padding:0;font-size:1.65cqw;background:#122e43ce;border:2px solid #fff2d6}#touch .big{background:#ffbf59e8;color:#42251f;width:9cqw;height:9cqw}.right{position:absolute;right:2%;top:3%}
+@media(pointer:coarse),(max-width:950px){.playing #touch{display:flex}button{font-size:1.9cqw}.links button{font-size:1.7cqw}p{font-size:1.85cqw}}
+#turn{display:none}@media(orientation:portrait){#turn{display:block;position:fixed;bottom:9vh;font-size:4vw;text-align:center}}
+.panel.how{width:84%;max-width:84%;padding:1.55cqw 3cqw;gap:1.05cqw;background:#123548fa}.how h2{font-size:3.1cqw}.how p{font-size:1.58cqw;line-height:1.38}.guides{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3cqw;text-align:left}.guides h3{margin:0 0 .4cqw;font-size:1.78cqw;color:#ffdf9a}.guides ul{list-style:none;padding:0;margin:0}.guides li{display:grid;grid-template-columns:37% 63%;align-items:center;font-size:1.5cqw;min-height:2.87cqw;border-top:1px solid #fff2cf25}.how .tip{color:#ffdc95}.how .primary{font-size:1.7cqw}.how button{padding:.52em 1.4em}
+</style>
+<main><canvas width="1600" height="900"></canvas><div id="ui"></div>
+<div id="touch"><div class="row"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div><div class="row"><button data-k="KeyD">Lançar</button><button data-k="KeyS">Agarrar</button><button data-k="KeyA">Latir</button><button class="big" data-k="Space">Pular</button></div></div></main><div id="turn">Gire o celular para jogar de lado.</div>
+<script src="fase.js"></script><script src="tela.js"></script></html>
