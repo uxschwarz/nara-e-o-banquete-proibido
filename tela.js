@@ -81,6 +81,36 @@ function sprite(n,f,x,y,d=1,z=1){
  c.save();c.translate(x,y);let scale=(dog?.5:1)*z;c.scale(scale*d,scale)
  c.drawImage(imgs[n],f%4*w,Math.floor(f/4)*h,w,h,-w/2,dog?-368:-628,w,h);c.restore()
 }
+// Posição do recorte facial em cada passada e salto, em pixels do atlas.
+const focinhos=[
+ [342,139],[341,141],[341,138],[343,141],
+ [333,152],[342,136],[351,106],[344,146],
+ [335,156],[334,89],[328,126],[342,161]
+]
+const focinhosPet=[[310,116],[309,117],[311,116],[310,115],[311,110],[312,91],[311,106],[313,111],null,[296,145]]
+const latidosMoveis=new Map()
+function poseLatindo(f){
+ const pet=f>=24,origem=pet?focinhosPet[f-24]:focinhos[f]
+ if(!origem)return null
+ if(latidosMoveis.has(f))return latidosMoveis.get(f)
+ const x=origem[0]-(pet?0:26),y=origem[1]+(pet?4:10),pose=document.createElement('canvas')
+ pose.width=512;pose.height=384
+ const p=pose.getContext('2d')
+ p.drawImage(imgs.nara,f%4*512,Math.floor(f/4)*384,512,384,0,0,512,384)
+ // Troca apenas o rosto. A passada, as orelhas e o apoio permanecem no quadro atual.
+ const [sx,sy,w,h]=pet?[282,102,170,162]:[316,134,138,111]
+ const corte=x+(pet?9:46)
+ p.clearRect(corte,y,512-corte,h)
+ p.drawImage(imgs.nara,1024+sx,(pet?8:3)*384+sy,w,h,x,y,w,h)
+ latidosMoveis.set(f,pose)
+ return pose
+}
+function naraEmMovimento(x){
+ const boca=s.act==='latir'&&s.anim>.11&&poseLatindo(s.f)
+ if(!boca)return sprite('nara',s.f,x,s.y,s.d)
+ c.save();c.translate(x,s.y);c.scale(.5*s.d,.5)
+ c.drawImage(boca,-256,-368);c.restore()
+}
 // Coordenadas do atlas em 2x. A raiz da cauda fica atrás do quadril.
 function repouso(t,pet){
  const breath=(1-Math.cos(t*2*Math.PI/2.35))*.5
@@ -209,7 +239,7 @@ function draw(){
  
  if(s.f===12||s.f===13||s.f===32)parada(x,s.y,s.d,s.f,s.t)
  else if(s.agarrado)especial(x,s.y,s.d,s.anim)
- else sprite('nara',s.f,x,s.y,s.d)
+ else naraEmMovimento(x)
  c.globalAlpha=1
  if(s.act==='latir'){c.strokeStyle='#ffeda5';c.lineWidth=7
  for(let i=0;i<3;i++){c.beginPath();let ang=s.d===1?0:Math.PI;c.arc(x+70*s.d,s.y-99,34+25*i+(.32-s.anim)*173,ang-.42,ang+.42);c.stroke()}}

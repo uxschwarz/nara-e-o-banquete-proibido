@@ -97,7 +97,9 @@ function atualizar(s,dt,dir,run,bark){
  s.fx=s.fx.filter(a=>(a.life-=dt)>0)
  if(!s.agarrado&&s.num>=6&&!restantes(s)&&Math.abs(s.x-(fim-252))<140&&s.y<=509&&s.y>=370){s.pts+=1000;s.estado='vitoria';return}
  const walk=Math.floor(s.passo/(run?31:21))%4
- s.f=s.act==='especial'?20:s.act==='dano'?15:s.act==='latir'?(s.pet?34:14):s.act==='lancar'?19:s.act==='comer'?(s.anim>.12?16:17):s.j?(s.pet?29:9)+(s.j===2&&s.v< -630?1:s.v< -210?0:s.v>210?2:1):s.land>0?(s.pet?33:8):dir?(s.pet?(run?[24,28,30,31]:[26,27,24,25]):run?[4,5,6,7]:[3,1,0,2])[walk]:s.pet?32:s.t%3<.15?13:12
+ // Em movimento, o latido usa som e ondas sem substituir a passada ou o salto.
+ const latidoParado=s.act==='latir'&&!dir&&!s.j
+ s.f=s.act==='especial'?20:s.act==='dano'?15:latidoParado?(s.pet?34:14):s.act==='lancar'?19:s.act==='comer'?(s.anim>.12?16:17):s.j?(s.pet?29:9)+(s.j===2&&s.v< -630?1:s.v< -210?0:s.v>210?2:1):s.land>0?(s.pet?33:8):dir?(s.pet?(run?[24,28,30,31]:[26,27,24,25]):run?[4,5,6,7]:[3,1,0,2])[walk]:s.pet?32:s.t%3<.15?13:12
 }
 if(typeof module!=='undefined')module.exports={partida,atualizar,acao,restantes,fim,limite}
 
