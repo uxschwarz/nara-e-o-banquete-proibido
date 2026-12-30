@@ -14,7 +14,7 @@ Pule pelos móveis, coma pelo menos **6 petiscos** e afaste os **2 convidados** 
 
 A câmera só avança. Viu uma coxinha no sofá? Pegue antes que ela saia da tela!
 
-Feito com HTML, CSS, JavaScript e Canvas, sem dependências. Para jogar localmente, [baixe o jogo](https://github.com/uxschwarz/nara-e-o-banquete-proibido/archive/refs/heads/main.zip), extraia o ZIP e abra o arquivo `index.html` no navegador.
+Feito com HTML, CSS, JavaScript e Canvas, sem dependências.
 
 ## Outros jogos da Nara
 
