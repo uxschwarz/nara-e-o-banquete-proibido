@@ -20,6 +20,20 @@ h2{font:bold italic 3.4cqw Georgia;color:#ffdf9a}p{font-size:1.57cqw;line-height
 @media(pointer:coarse),(max-width:950px){.playing #touch{display:flex}button{font-size:1.9cqw}.links button{font-size:1.7cqw}p{font-size:1.85cqw}}
 #turn{display:none}@media(orientation:portrait){#turn{display:block;position:fixed;bottom:9vh;font-size:4vw;text-align:center}}
 .panel.how{width:84%;max-width:84%;padding:1.55cqw 3cqw;gap:1.05cqw;background:#123548fa}.how h2{font-size:3.1cqw}.how p{font-size:1.58cqw;line-height:1.38}.guides{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3cqw;text-align:left}.guides h3{margin:0 0 .4cqw;font-size:1.78cqw;color:#ffdf9a}.guides ul{list-style:none;padding:0;margin:0}.guides li{display:grid;grid-template-columns:37% 63%;align-items:center;font-size:1.5cqw;min-height:2.87cqw;border-top:1px solid #fff2cf25}.how .tip{color:#ffdc95}.how .primary{font-size:1.7cqw}.how button{padding:.52em 1.4em}
+
+.panel.briefing{position:absolute;left:8%;bottom:4%;gap:1.3cqw}
+.briefing .guides{display:block}
+.briefing section+section{display:none}
+.briefing ul{display:grid;grid-template-columns:1fr 1fr;column-gap:3cqw;grid-auto-flow:column;grid-template-rows:repeat(4,auto)}
+.briefing li,.paused li{min-height:3.55cqw;font-size:1.6cqw}
+.briefing h3{text-align:center;margin-bottom:.75cqw}
+.briefing .primary,.paused .primary{font-size:2cqw}
+@media(pointer:coarse){
+ .briefing section:first-child{display:none}
+ .briefing section+section{display:block}
+ .briefing li,.paused li{font-size:1.76cqw}
+ .paused button{font-size:1.85cqw}
+}
 </style>
 <main><canvas width="1600" height="900"></canvas><div id="ui"></div>
 <div id="touch"><div class="row"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div><div class="row"><button data-k="KeyD">Lançar</button><button data-k="KeyS">Agarrar</button><button data-k="KeyA">Latir</button><button class="big" data-k="Space">Pular</button></div></div></main><div id="turn">Gire o celular para jogar de lado.</div>

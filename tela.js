@@ -31,6 +31,9 @@ function fx(n){
  else tone(182,.32,528,'triangle')
 }
 const btn=(txt,k,cls='')=>'<button class="'+cls+'" data-b="'+k+'">'+txt+'</button>',home=btn('Início','home'),play=btn('Jogar','intro','primary'),again=btn('Tentar de novo','restart','primary')
+const list=(name,rows)=>'<section><h3>'+name+'</h3><ul>'+rows.map(([key,desc])=>'<li><b>'+key+'</b><span>'+desc+'</span></li>').join('')+'</ul></section>'
+const guides=list('Teclado',[['← / →','Andar'],['Shift + seta','Correr'],['Espaço','Pular · repita no ar'],['A','Latir · segure para repetir'],['S','Sarrada junto à perna'],['D','Lançar a pelúcia'],['Esc / M','Pausa / som']])+
+ list('Celular deitado',[['◀ / ▶','Andar'],['Segurar a seta','Correr'],['Pular','Toque de novo no ar'],['Latir','Segure para repetir'],['Agarrar','Sarrada junto à perna'],['Lançar','Use a pelúcia coletada'],['Pausa','Ajuste o som aqui']])
 function setScene(v){
  scene=v;time=0;keys.clear();for(let i in held)delete held[i]
  $('main').className=v==='jogo'?'playing':''
@@ -38,15 +41,13 @@ function setScene(v){
  let html=''
  if(v==='home')html='<div class="menu"><small>✦　Berlim · Réveillon　✦</small><h1>Nara<span>e o Banquete<br>Proibido</span></h1>'+play+'<div class="links">'+btn('Como jogar','help')+'</div><p>Recorde　<b>'+record+' pts</b></p></div><div class="sound">'+snd+'</div>'
  if(v==='help'){
- const list=(name,rows)=>'<section><h3>'+name+'</h3><ul>'+rows.map(([key,desc])=>'<li><b>'+key+'</b><span>'+desc+'</span></li>').join('')+'</ul></section>'
  html='<div class="shade"><div class="panel how"><h2>De olho no frango!</h2><p>Berlim olha para os fogos. Nara só tem olhos para a ceia.<br>Salte pelos móveis, devore <b>6 petiscos</b> e afaste os <b>2 convidados</b> junto à mesa.<br>Depois, dê um pulo duplo e abocanhe o frango inteiro!</p><div class="guides">'+
- list('Teclado',[['← / →','Andar'],['Shift + seta','Correr'],['Espaço','Pular · repita no ar'],['A','Latir · segure para repetir'],['S','Sarrada junto à perna'],['D','Lançar a pelúcia'],['Esc / M','Pausar / alternar som']])+
- list('Celular deitado',[['◀ / ▶','Andar'],['Segurar a seta','Correr'],['Pular','Toque de novo no ar'],['Latir','Segure para repetir'],['Agarrar','Sarrada junto à perna'],['Lançar','Use a pelúcia coletada'],['Pausa','Pausar e ajustar o som']])+
+ guides+
  '</div><p class="tip">Três latidos ou uma pelúcia certeira afastam um convidado.</p><div class="row">'+home+play+'</div></div></div>'
  }
- if(v==='intro')html=btn('Pular cena','jogo','right')
+ if(v==='intro')html='<div class="panel how briefing"><div class="guides">'+guides+'</div>'+btn('Começar','jogo','primary')+'</div>'
  if(v==='jogo')html=btn('Ⅱ　Pausa','pause','right')
- if(v==='pause')html=panel('Uma pausa na festa','O frango ainda está na mesa.',btn('Continuar','jogo','primary')+btn('Reiniciar','restart')+snd+home)
+ if(v==='pause')html='<div class="shade"><div class="panel how paused"><h2>Uma pausa na festa</h2><div class="guides">'+guides+'</div><div class="row">'+btn('Continuar','jogo','primary')+btn('Reiniciar','restart')+snd+home+'</div></div></div>'
  if(v==='derrota')html='<div class="row defeat" hidden>'+again+home+'</div>'
  if(v==='vitoria')html=btn('Ver resultados','results','right')
  if(v==='results')html=panel('Valeu cada mordida!', '<b>'+s.pts+' pontos</b>　·　Recorde '+record+'<br>'+s.num+' petiscos e um frango inteiro<br>'+s.kills+' convidados afastados',btn('Jogar de novo','restart','primary')+home)
@@ -208,7 +209,7 @@ function draw(){
  let x=e.x-cam;if(x< -220||x>1820||(!e.hp&&e.dead<=0))continue
  if(s.agarrado!==e&&(e.flash>0||e.dead>0)&&Math.floor(t*16)%2)continue
  oval(x,chao,83);let f=s.agarrado===e?1:e.reach>.06?3:[0,1,2,1][Math.floor(e.step/38)%4]
- 
+
  c.save()
  if(s.agarrado===e)c.globalAlpha=.65+.35*Math.cos(8*Math.PI*s.anim/especialTempo)
  sprite('g'+e.visual,f,x+(f===3?54*e.d:0),chao,e.d)
@@ -222,7 +223,7 @@ function draw(){
  if(a.k===4)sprite('nara',35,x,y+24)
  else{let w=[57,43,48,68][a.k];c.save();c.shadowColor='#ffda65';c.shadowBlur=15;art(nomes[a.k],x-w/2,y-25,w,49);c.restore();label('✦',x+34,y-25,24,'#fff6b4',false)}}
  art('frango',fim-352-cam,379,203,134)
- if(scene==='intro'){label('Todo mundo de olho nos fogos.',800,235,45);label('Nara de olho no frango.',800,315,44,'#ffd371');return}
+ if(scene==='intro'){label('Todo mundo de olho nos fogos.',800,157,45);label('Nara de olho no frango.',800,236,44,'#ffd371');return}
  let x=s.x-cam
  if(s.shot)sprite('nara',35,s.shot.x-cam,s.shot.y+20,s.shot.d)
  let support=chao
@@ -236,7 +237,7 @@ function draw(){
  }
  else{
  if(s.inv>0)c.globalAlpha=.6+.32*Math.sin(t*25)
- 
+
  if(s.f===12||s.f===13||s.f===32)parada(x,s.y,s.d,s.f,s.t)
  else if(s.agarrado)especial(x,s.y,s.d,s.anim)
  else naraEmMovimento(x)
@@ -255,8 +256,8 @@ function draw(){
 }
 function loop(ms){
  let dt=Math.min(.07,(ms-last)/1000);last=ms;time+=dt
- if(scene==='intro'&&time>3.5)setScene('jogo')
- 
+
+
  if(scene==='jogo'){
  let down=k=>keys.has(k)||Object.values(held).includes(k),dir=+down('ArrowRight')-down('ArrowLeft')
  touch=dir&&Object.values(held).some(k=>k.startsWith('Arrow'))?touch+dt:0
